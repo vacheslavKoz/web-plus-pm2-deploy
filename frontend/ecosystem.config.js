@@ -17,7 +17,7 @@ module.exports = {
       ref: DEPLOY_REF,
       repo: REPO_URL,
       path: DEPLOY_PATH,
-      'post-deploy': 'cd frontend && npm ci && npm run build',
+      'post-deploy': 'bash frontend/deploy-frontend.sh',
     },
   },
 };

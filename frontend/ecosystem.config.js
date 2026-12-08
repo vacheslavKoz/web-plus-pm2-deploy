@@ -1,4 +1,6 @@
-require('dotenv').config({ path: '../.env.deploy' });
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../.env.deploy') });
+
 
 const {
   DEPLOY_USER, DEPLOY_HOST, DEPLOY_PATH,

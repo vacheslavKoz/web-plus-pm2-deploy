@@ -42,7 +42,6 @@ function App() {
       api
         .checkToken(token)
         .then((res) => {
-          console.log(res)
           api.setToken(token);
           setEmail(res.email);
           setIsLoggedIn(true);
@@ -152,26 +151,43 @@ function App() {
   }
 
   function onLogin({ email, password }) {
-    api
-      .login(email, password)
-      .then((res) => {
-        setIsLoggedIn(true);
-        setEmail(email);
-        history.push("/");
-      })
-      .catch((err) => {
-        setTooltipStatus("fail");
-        setIsInfoToolTipOpen(true);
-      });
-  }
+  api
+    .login(email, password)
+    .then((res) => {
+      if (!res.token) {
+        return Promise.reject(new Error("Токен не пришёл"));
+      }
+      localStorage.setItem("jwt", res.token);
+      api.setToken(res.token);
+      return api.checkToken(res.token);
+    })
+    .then((userData) => {
+      setCurrentUser(userData.user || userData);
+      setIsLoggedIn(true);
+      setEmail(email);
+      return api.getAppInfo(); 
+    })
+    .then(([cardData, userData]) => {
+      setCards(cardData);
+      history.push("/");
+    })
+    .catch((err) => {
+      setTooltipStatus("fail");
+      setIsInfoToolTipOpen(true);
+    });
+}
+
+
 
   function onSignOut() {
-    
-    localStorage.removeItem("jwt");
-    setIsLoggedIn(false);
-    
-    history.push("/signin");
-  }
+  localStorage.removeItem("jwt");
+  setIsLoggedIn(false);
+  setEmail("");
+  setCurrentUser({}); 
+  setCards([]);       
+  history.push("/signin");
+}
+
 
   return (
     

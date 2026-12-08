@@ -18,7 +18,6 @@ module.exports = {
       repo: REPO_URL,
       path: DEPLOY_PATH,
       'post-deploy': 'cd frontend && npm ci && npm run build',
-      'pre-deploy-local': `scp -o StrictHostKeyChecking=accept-new ./backend/.env student@81.26.185.213:/home/student/mesto-deploy/source/backend/.env`,
     },
   },
 };

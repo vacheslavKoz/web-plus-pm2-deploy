@@ -26,7 +26,7 @@ module.exports = {
       repo: REPO_URL,
       path: DEPLOY_PATH,
       'pre-deploy-local': `scp -o StrictHostKeyChecking=accept-new ./backend/.env student@81.26.185.213:/home/student/mesto-deploy/source/backend/.env`,
-      'post-deploy': 'cd backend && npm ci && npm run build && pm2 startOrReload ecosystem.config.js --env production',
+      'post-deploy': 'export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" && cd backend && npm ci && npm run build && pm2 startOrReload ecosystem.config.js --env production',
     },
   },
 };

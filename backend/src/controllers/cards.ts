@@ -8,6 +8,7 @@ import ForbiddenError from '../errors/forbidden-error';
 
 const getCards = (req: Request, res: Response, next: NextFunction) => {
   Card.find({})
+    .populate(['owner', 'likes']) 
     .then((cards) => res.send(cards))
     .catch(next);
 };
@@ -16,6 +17,7 @@ const createCard = (req: Request, res: Response, next: NextFunction) => {
   const owner = req.user._id;
   const { name, link } = req.body;
   Card.create({ name, link, owner })
+    .then((card) => card.populate(['owner', 'likes']))
     .then((card) => res.status(201).send(card))
     .catch((err) => {
       if (err.name === 'ValidationError') {
@@ -45,6 +47,7 @@ const updateLike = (req: Request, res: Response, next: NextFunction, method: str
   const { params: { id } } = req;
   Card.findByIdAndUpdate(id, { [method]: { likes: req.user._id } }, { new: true })
     .orFail(() => new NotFoundError('Нет карточки по заданному id'))
+    .then((card) => card.populate(['owner', 'likes']))  
     .then((card) => {
       res.send(card);
     })

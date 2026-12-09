@@ -12,6 +12,25 @@ import routes from './routes';
 const { PORT = 3000 } = process.env;
 const app = express();
 mongoose.connect(DB_ADDRESS);
+const winston = require('winston');
+const { createLogger, format, transports } = winston;
+
+const logger = createLogger({
+  format: format.combine(
+    format.timestamp(),
+    format.json()
+  ),
+  transports: [
+    new transports.File({ filename: 'logs/error.log', level: 'error' }),
+    new transports.File({ filename: 'logs/app.log' }),
+  ],
+});
+
+// перехватываем необработанные ошибки — это и поймает наш краш
+process.on('uncaughtException', (err) => {
+  logger.error(err.message, { stack: err.stack });
+  process.exit(1); // падаем, чтобы PM2 перезапустил
+});
 
 // Только для локальных тестов. Не используйте это в продакшене
 // app.use(cors())

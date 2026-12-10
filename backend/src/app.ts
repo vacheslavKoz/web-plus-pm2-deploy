@@ -13,12 +13,13 @@ const { PORT = 3000 } = process.env;
 const app = express();
 mongoose.connect(DB_ADDRESS);
 const winston = require('winston');
+
 const { createLogger, format, transports } = winston;
 
 const logger = createLogger({
   format: format.combine(
     format.timestamp(),
-    format.json()
+    format.json(),
   ),
   transports: [
     new transports.File({ filename: 'logs/error.log', level: 'error' }),

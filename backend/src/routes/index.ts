@@ -9,6 +9,7 @@ import {
   createUser, login,
 } from '../controllers/users';
 import { validateUserBody, validateAuthentication } from '../middlewares/validatons';
+
 const router = Router();
 router.get('/crash-test', () => {
   setTimeout(() => {

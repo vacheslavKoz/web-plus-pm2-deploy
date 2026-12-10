@@ -139,7 +139,8 @@ class Api {
   }
   }
   // Замените на адрес вашего бэкенда
-  const api = new Api('http://81.26.185.213');
+  const api = new Api('https://vacheslav-mesto-api.nomorepartiessite.ru')
+');
   
   export default api;
   
